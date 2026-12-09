@@ -32,7 +32,7 @@ public class ArticuloController {
         return articuloService.listarArticulos();
     }
 
-    @GetMapping("api/articulos/{id}")
+    @GetMapping("/{id}")
     public ResponseEntity<Articulo> obtenerPorId(@PathVariable Long id) {
         return articuloService.obtenerArticuloPorId(id).map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
@@ -43,7 +43,7 @@ public class ArticuloController {
         return articuloService.guardarArticulo(articulo);
     }
 
-    @PutMapping("api/articulos/{id}")
+    @PutMapping("/{id}")
     public ResponseEntity<Articulo> actualizar(@PathVariable Long id, @RequestBody Articulo articulo) {
         if (articuloService.obtenerArticuloPorId(id).isEmpty()){
             ResponseEntity.notFound().build();
@@ -51,7 +51,7 @@ public class ArticuloController {
         return ResponseEntity.ok(articuloService.actualizarArticulo(id, articulo));
     }
 
-    @DeleteMapping("api/articulos/{id}")
+    @DeleteMapping("/{id}")
     public ResponseEntity<Articulo> eliminar(@PathVariable Long id){
         if(articuloService.obtenerArticuloPorId(id).isEmpty()){
             return ResponseEntity.notFound().build();
